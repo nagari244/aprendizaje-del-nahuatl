@@ -131,6 +131,10 @@ table.sum tfoot td{font-weight:700;background:var(--soft)}
 .next a{color:var(--acc2)}
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
 .wrap{max-width:960px;margin:0 auto;padding:0 .9rem 1rem}
+.vo{font-size:.9rem;margin-top:.35rem;padding-top:.35rem;border-top:1px dotted var(--line);line-height:1.45}
+.fc .vo{text-align:left}
+.src{color:var(--muted);font-size:.82rem}
+.badge.okb{color:#1d4ed8}
 </style>
 </head>
 <body>
@@ -254,7 +258,8 @@ R.vocab = (c, s) => {
       if (v.s) card.append(el('div',{class:'vs',html:segHTML(v.s)}));
       card.append(el('div',{class:'ves'},v.es));
       if (v.g) card.append(el('div',{class:'vg',html:(v.gt==='e'?'<span class="ic" title="etimología">🔤</span> ':'<span class="ic" title="parecido sonoro">🔊</span> ')+v.g}));
-      if (v.x) card.append(el('div',{class:'badge'},'⚠ fuera del material: confírmala'));
+      if (v.o) card.append(el('div',{class:'vo',html:'<b>Origen:</b> '+v.o}));
+      if (v.x) card.append(el('div',{class:'badge'+(v.v?' okb':'')}, v.v ? '✓ fuera de tu material, confirmada en el diccionario de Chicontepec' : '⚠ fuera del material: confírmala'));
       grid.append(card);
     });
     det.append(grid); c.append(det);
@@ -278,7 +283,7 @@ R.cards = (c, s) => {
     bShow.hidden = shown; bAgain.hidden = bKnow.hidden = !shown;
     face.innerHTML = dir==='n2e' ? syllHTML(cur.w) : cur.es;
     back.innerHTML = shown ? (dir==='n2e' ? '<div class="ves">'+cur.es+'</div>' : '<div class="vw">'+syllHTML(cur.w)+'</div>') +
-      (cur.s ? '<div class="vs">'+segHTML(cur.s)+'</div>' : '') + (cur.g ? '<div class="vg">'+(cur.gt==='e'?'🔤 ':'🔊 ')+cur.g+'</div>' : '') : '';
+      (cur.s ? '<div class="vs">'+segHTML(cur.s)+'</div>' : '') + (cur.g ? '<div class="vg">'+(cur.gt==='e'?'🔤 ':'🔊 ')+cur.g+'</div>' : '') + (cur.o ? '<div class="vo"><b>Origen:</b> '+cur.o+'</div>' : '') : '';
     left.textContent = 'Quedan '+(deck.length+1)+' tarjetas';
   }
   c.append(el('div',{class:'bar'},sel, el('button',{class:'btn',type:'button',onclick:start},'Barajar de nuevo')), card, el('div',{class:'bar'},bShow,bAgain,bKnow), left);
