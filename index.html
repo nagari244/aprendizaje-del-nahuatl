@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · Aprendizaje de náhuatl</title>
+<style>:root{--ink:#1f2328;--muted:#5b6470;--line:#e3e6ea;--soft:#f6f7f9;--acc:#9a3412;--acc2:#7c2d12;--blue:#1d4ed8;--good:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.nav{display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .8rem;max-width:960px;margin:0 auto;scrollbar-width:thin}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.88rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:999px}
+.nav a.cur{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:960px;margin:0 auto;padding:1rem .9rem 3rem}
+h1{font-size:1.55rem;line-height:1.25;margin:.4rem 0 .3rem;color:var(--acc2)}
+h2{font-size:1.2rem;margin:0 0 .5rem;color:var(--acc2)}
+h3{font-size:1.05rem;margin:.2rem 0 .4rem}
+.lead{color:var(--muted);margin:.2rem 0 1rem}
+.sec{border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0;background:#fff}
+.intro{color:var(--muted);margin-top:0}
+.muted{color:var(--muted);font-size:.92rem}
+.info table{border-collapse:collapse;width:100%;font-size:.95rem;margin:.4rem 0}
+.info th,.info td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+.info th{background:var(--soft)}
+.tablewrap{overflow-x:auto}
+.info ul,.info ol{padding-left:1.2rem}
+.tip{background:var(--soft);border-left:4px solid var(--acc);padding:.6rem .8rem;border-radius:6px;margin:.6rem 0}
+/* morfemas */
+.m{font-weight:600}
+.m.suj{color:#1d4ed8}.m.pos{color:#7e22ce}.m.ref{color:#c2410c}.m.obj{color:#be185d}.m.suf{color:#0e7490}.m.r{color:#111}
+.sep{color:#9aa1ab;margin:0 1px}
+.legend span{display:inline-block;margin:.15rem .5rem .15rem 0;font-size:.9rem}
+.syl .dot{color:#9aa1ab;margin:0 1px}
+.ton{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+/* vocabulario */
+.vgroup{border:1px solid var(--line);border-radius:10px;margin:.6rem 0;padding:.2rem .7rem}
+.vgroup>summary{cursor:pointer;font-weight:600;padding:.45rem 0}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem;padding:.3rem 0 .7rem}
+.vcard{border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem}
+.vcard.extra{border-style:dashed}
+.vw{font-size:1.2rem;font-weight:500}
+.vs{font-size:1rem;margin:.15rem 0}
+.ves{color:var(--ink)}
+.vg{color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.badge{font-size:.78rem;color:#92400e;margin-top:.35rem}
+/* botones */
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0;align-items:center}
+.btn{font:inherit;font-size:.95rem;padding:.5rem 1rem;border-radius:10px;border:1px solid #c9ced4;background:#fff;color:var(--ink);cursor:pointer;min-height:42px}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ok{border-color:var(--good);color:var(--good)}
+select,input[type=text]{font:inherit;font-size:16px;padding:.45rem .5rem;border:1px solid #c9ced4;border-radius:8px;background:#fff;max-width:100%}
+.dirsel{min-height:42px}
+/* qcm */
+fieldset.q{border:1px solid var(--line);border-radius:10px;margin:.6rem 0;padding:.5rem .8rem}
+.q legend{font-weight:600;padding:0 .3rem}
+div.q{border:1px solid var(--line);border-radius:10px;margin:.6rem 0;padding:.6rem .8rem}
+.qp{font-weight:600}
+.opt{display:flex;gap:.4rem;align-items:flex-start;padding:.35rem .2rem;border-radius:8px;cursor:pointer}
+.opt input{margin-top:.35rem}
+.lt{font-weight:600;min-width:1.4rem}
+.fb{margin-top:.35rem;font-size:.95rem}
+.fb.inline{margin-left:.4rem}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.note{color:var(--muted);font-size:.9rem;margin-top:.2rem}
+.score{display:none;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.score.show{display:block}
+/* relacionar */
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.mr select{width:100%}
+@media (max-width:560px){.mrow{grid-template-columns:1fr}.ml{font-weight:600}}
+/* construir */
+.ans{min-height:48px;border:2px dashed #cfd4da;border-radius:10px;padding:.35rem;display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0;align-items:center}
+.ph{color:#9aa1ab;font-size:.9rem}
+.bank{display:flex;flex-wrap:wrap;gap:.35rem}
+.tile{font:inherit;font-size:1rem;padding:.4rem .7rem;border-radius:8px;border:1px solid #c9ced4;background:#fff;cursor:pointer;min-height:40px}
+.tile.on{border-color:var(--acc);color:var(--acc2);font-weight:600}
+.prev{color:var(--muted);font-size:.95rem;min-height:1.2em}
+/* ordenar */
+.oans{padding-left:1.4rem;min-height:2rem}
+.oans li{margin:.25rem 0}
+.obank{display:flex;flex-direction:column;gap:.35rem;margin:.6rem 0}
+.line{font:inherit;text-align:left;padding:.5rem .7rem;border-radius:8px;border:1px solid #c9ced4;background:#fff;cursor:pointer;width:100%}
+.line.on{border-color:var(--acc)}
+.sol{margin:.3rem 0;padding-left:1.4rem}
+/* escribir */
+.irow{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.iin{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;margin-top:.25rem}
+.iin input{flex:1 1 200px}
+/* tarjetas */
+.fc{border:1px solid var(--line);border-radius:14px;min-height:150px;padding:1rem;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.5rem}
+.fc-face{font-size:1.5rem}
+.fc-left{color:var(--muted);font-size:.9rem}
+/* memorama */
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+@media (max-width:420px){.memo{grid-template-columns:repeat(3,1fr)}}
+.mc{font:inherit;min-height:74px;border-radius:10px;border:1px solid #c9ced4;background:var(--soft);cursor:pointer;padding:.3rem;font-size:.92rem;word-break:break-word}
+.mc .mc-in{visibility:hidden}
+.mc.open,.mc.done{background:#fff}
+.mc.open .mc-in,.mc.done .mc-in{visibility:visible}
+.mc.done{border-color:var(--good);color:var(--good)}
+/* árbol */
+.treewrap{max-width:560px;margin:0 auto}
+svg.tree{width:100%;height:auto}
+svg.tree line.kin{stroke:#8b949e;stroke-width:1.6}
+svg.tree line.couple{stroke:#8b949e;stroke-width:1.6;stroke-dasharray:4 3}
+svg.tree circle.node{fill:#fff;stroke:#8b949e;stroke-width:1.5}
+svg.tree circle.me{fill:#fff;stroke:var(--acc);stroke-width:3}
+svg.tree .tlab{font-size:13px;font-weight:700;fill:#1f2328}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.3rem .8rem}
+.trow{display:flex;align-items:center;gap:.4rem;padding:.3rem 0}
+.tnum{min-width:3rem;font-weight:700}
+/* diálogos */
+.dlg{margin:.4rem 0 1rem}
+.dl{border-bottom:1px solid var(--line);padding:.35rem 0}
+.dl summary{cursor:pointer}
+.gl{padding:.3rem 0 .3rem 1rem}
+.model{margin-top:.5rem;border:1px solid var(--line);border-radius:10px;padding:.4rem .8rem}
+.model summary{cursor:pointer;font-weight:600}
+/* resumen */
+table.sum{border-collapse:collapse;width:100%;font-size:.95rem}
+table.sum th,table.sum td{border:1px solid var(--line);padding:.4rem .5rem}
+table.sum th{background:var(--soft);text-align:left}
+table.sum tfoot td{font-weight:700;background:var(--soft)}
+.num{text-align:center;width:4.5rem}
+.pct{font-weight:700;margin:.4rem 0 0}
+.modlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.7rem;padding:0;list-style:none}
+.modlist a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.8rem}
+.modlist a b{color:var(--acc2)}
+.next{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.next a{color:var(--acc2)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
+.wrap{max-width:960px;margin:0 auto;padding:0 .9rem 1rem}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Módulos"><a href="index.html" class="cur">Inicio</a><a href="0-dialogos.html">0 · Diálogos</a><a href="1-presentarse.html">1 · Presentarse</a><a href="2-edad-numeros.html">2 · Edad y números</a><a href="3-describirse.html">3 · Describirse</a><a href="4-familia.html">4 · Mi familia</a><a href="5-relacionarse.html">5 · Conocer a alguien</a></nav></header>
+<main id="main">
+<h1>Aprendizaje de náhuatl</h1>
+<p class="lead">Actividades interactivas a partir de los diálogos del material Chaneuani (náhuatl de la Huasteca).</p>
+<section class="sec"><h2>Módulos</h2><ul class="modlist">
+<li><a href="0-dialogos.html"><b>0 · Diálogos</b><br>Los tres diálogos glosados pieza por pieza; ordenar y comprender.</a></li>
+<li><a href="1-presentarse.html"><b>1 · Presentarse</b><br>Saludos, nombre, origen, nacionalidad, oficios con <i>-quetl</i>.</a></li>
+<li><a href="2-edad-numeros.html"><b>2 · Edad y números</b><br>Del 1 al 60 con lógica 5 + n y 20 × n; dar la edad.</a></li>
+<li><a href="3-describirse.html"><b>3 · Describirse</b><br>Estados de ánimo del reporte y rasgos físicos; memorama.</a></li>
+<li><a href="4-familia.html"><b>4 · Mi familia</b><br>Posesivos, árbol de Antonio, memorama y tu propio árbol.</a></li>
+<li><a href="5-relacionarse.html"><b>5 · Conocer a alguien</b><br>Preguntar por nombre, oficio, edad y hermanos de otra persona.</a></li>
+</ul></section>
+<section class="sec"><h2>Cómo memorizar palabras largas</h2>
+<ol>
+<li><b>Pártela en piezas.</b> Una palabra larga suele ser 2 a 4 piezas que ya conoces: <i><span class="m pos">no</span>-<span class="m r">sihua</span>-<span class="m r">mach</span>-<span class="m r">cone</span></i> = mi-mujer-sobrino → «mi sobrina». En cada tarjeta, las piezas tienen color.</li>
+<li><b>Engancha la raíz a algo que ya sabes.</b> El español de México está lleno de náhuatl: <i>toca</i> → <b>tocayo</b>; <i>tequiti</i> → <b>tequio</b>; <i>mil-</i> → <b>milpa</b>; <i>chiqui-</i> → <b>chiquihuite</b>; <i>cone</i> → <b>coconete</b>; <i>huehue</i> → <b>ahuehuete</b>; <i>tlaxcal-</i> → <b>Tlaxcala</b>. 🔤 marca una etimología real; 🔊, un parecido de sonido inventado solo para recordar.</li>
+<li><b>Dila por sílabas, con fuerza en la penúltima.</b> El acento casi siempre cae en la penúltima sílaba de la palabra <i>completa</i>; por eso «se mueve» cuando agregas piezas: <i><b class="ton">to</b>caitl</i> → <i>no<b class="ton">to</b>ca</i>.</li>
+<li><b>Recicla.</b> Aprende primero las piezas (<i>ni-, ti-, no-, mo-, i-, -quetl, -huan</i>) y unas pocas raíces; las palabras nuevas se arman solas.</li>
+<li><b>Repaso espaciado.</b> Usa las tarjetas varios días seguidos, 5 minutos; las que fallas vuelven a salir.</li>
+</ol></section>
+<section class="sec"><h2>Pronunciación rápida</h2>
+<div class="info"><div class="tablewrap"><table><tr><th>Letra</th><th>Suena como</th><th>Ejemplo</th></tr>
+<tr><td>x</td><td>«sh» (inglés <i>show</i>)</td><td>xihuitl, Xochimilco</td></tr>
+<tr><td>tl</td><td>un solo sonido, como en «a<b>tl</b>as» dicho rápido</td><td>tlen, mostla</td></tr>
+<tr><td>ts</td><td>como en «pi<b>zz</b>a» (italiano)</td><td>tepitsin</td></tr>
+<tr><td>hu / u + vocal</td><td>«w»</td><td>iuan, nouelti, huala</td></tr>
+<tr><td>cu + vocal</td><td>«kw»</td><td>cuali, macuili</td></tr>
+<tr><td>h (después de vocal)</td><td>breve aspiración o corte</td><td>nimah, ahquia, tihpia</td></tr>
+</table></div></div></section>
+<section class="sec"><h2>Antes de empezar</h2>
+<p>Las palabras de tu material aparecen en tarjetas de borde continuo. Las que añadí para completar los temas (números, oficios, rasgos físicos) aparecen <b>punteadas</b> y conviene confirmarlas con tu asesor, porque el náhuatl varía mucho de una región a otra.</p>
+<p class="muted">Cada ejercicio tiene un botón «Verificar» y, al final de cada módulo, una tabla de resultados.</p></section>
+</main>
+<div class="wrap"><div class="next"><span></span><a href="0-dialogos.html">0 · Diálogos →</a></div></div>
+<footer>Aprendizaje de náhuatl · variante de la Huasteca (material Chaneuani)</footer>
+
+</body>
+</html>
