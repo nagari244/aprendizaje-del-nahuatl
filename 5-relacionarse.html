@@ -135,10 +135,35 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
 .fc .vo{text-align:left}
 .src{color:var(--muted);font-size:.82rem}
 .badge.okb{color:#1d4ed8}
+/* números */
+.ngridwrap{overflow-x:auto}
+table.ngrid{border-collapse:separate;border-spacing:3px;margin:.3rem auto}
+table.ngrid th{font-size:.78rem;font-weight:600;color:var(--muted);padding:.1rem .2rem;text-align:center}
+table.ngrid th.rh{text-align:right}
+table.ngrid td{padding:0}
+.nc{font:inherit;font-size:.92rem;min-width:44px;min-height:36px;border:1px solid var(--line);border-radius:7px;cursor:pointer;color:var(--ink);display:inline-block;text-align:center;padding:.2rem .3rem}
+table.ngrid.v20 .nc{min-width:52px}
+.nc.b0{background:#fff;font-weight:700}.nc.b1{background:#f1f4fb}.nc.b2{background:#fbf4ea}.nc.b3{background:#f4eff9}.nc.b4{background:#f9eff1}
+.nc.sel{outline:3px solid var(--acc);outline-offset:1px}
+.nlegend{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 .6rem}
+.nlegend .nc{min-height:28px;cursor:default;font-size:.8rem}
+.npanel{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.4rem 0 .6rem;min-height:120px}
+.nbig{font-size:2rem;font-weight:700;color:var(--acc2);line-height:1.1}
+.nw{font-size:1.15rem;margin:.25rem 0}
+.ng{font-weight:600;border-bottom:3px solid #c9ced4;padding-bottom:1px}
+.ng-x{border-color:#7e22ce}.ng-t{border-color:#be185d}.ng-v{border-color:#1d4ed8}.ng-r{border-color:#c2410c}
+.uan{color:var(--muted)}
+.nsum{color:var(--muted)}
+.nhc{font-size:.88rem;color:var(--muted);margin-top:.2rem}
+.nlist{columns:2 260px;column-gap:1.4rem;padding-left:0;list-style:none;margin:.3rem 0}
+.nlist li{break-inside:avoid;padding:.18rem 0;border-bottom:1px dotted var(--line)}
+.nlist b{display:inline-block;min-width:2.6rem;color:var(--acc2)}
+table.ngrid.d10{border-spacing:2px}
+table.ngrid.d10 .nc{min-width:31px;padding:.2rem 0;font-size:.85rem}
 </style>
 </head>
 <body>
-<header class="top"><nav class="nav" aria-label="Módulos"><a href="index.html">Inicio</a><a href="0-dialogos.html">0 · Diálogos</a><a href="1-presentarse.html">1 · Presentarse</a><a href="2-edad-numeros.html">2 · Edad y números</a><a href="3-describirse.html">3 · Describirse</a><a href="4-familia.html">4 · Mi familia</a><a href="5-relacionarse.html" class="cur">5 · Conocer a alguien</a></nav></header>
+<header class="top"><nav class="nav" aria-label="Módulos"><a href="index.html">Inicio</a><a href="0-dialogos.html">0 · Diálogos</a><a href="1-presentarse.html">1 · Presentarse</a><a href="2-edad-numeros.html">2 · Edad y números</a><a href="2b-cuadro-numeros.html">2b · Cuadro de números</a><a href="3-describirse.html">3 · Describirse</a><a href="4-familia.html">4 · Mi familia</a><a href="5-relacionarse.html" class="cur">5 · Conocer a alguien</a></nav></header>
 <main id="main">
 <h1>5 · Conocer a alguien</h1>
 <p class="lead">Preguntar nombre, origen, oficio, edad y familia, y responder.</p>
@@ -469,6 +494,72 @@ R.dialog = (c, s) => {
 R.prod = (c, s) => {
   c.append(el('div',{class:'info',html:'<p class="muted">'+(s.how||'Producción libre: escribe en tu cuaderno o grábate con el celular. No se califica aquí.')+'</p><ol>'+s.items.map(i=>'<li>'+i+'</li>').join('')+'</ol>'}));
   if (s.model){ const d = el('details',{class:'model'}, el('summary',null,'Ver un modelo')); d.append(el('div',{html:s.model})); c.append(d); }
+};
+
+
+/* ---------- números (serie de Hilario Cruz) ---------- */
+const NU = {1:['se','se'],2:['ome','ome'],3:['eyi','yeyi'],4:['nahui','naui'],5:['macuili','makuili'],6:['chicuase','chikuase'],7:['chicome','chikome'],8:['chicueyi','chikueyi'],9:['chicnahui','chiknaui'],10:['mahtlactli','ma’tlaktli'],15:['caxtoli','kaxtoli']};
+const NV = {1:['sempoali','sempoali'],2:['ompoali','ompoali'],3:['yehpoali','ye’poali'],4:['nahpoali','najpoali'],5:['mahcuilpoali','ma’kuilpoali'],10:['mahtlacpoali','ma’tlakpoali'],15:['caxtolpoali','kaxtolpoali']};
+function ncnt(k, mult){
+  if (k===6 && mult) return [['chicuasen','chikuasen']];
+  if (NU[k]) return [NU[k]];
+  const b = k>15 ? 15 : 10; return [NU[b], ['uan','uan'], NU[k-b]];
+}
+function ngroups(n){
+  if (n===0) return [{t:[['axtlen','axtlen']], v:0, k:'z'}];
+  const g = []; const x = Math.floor(n/8000), t = Math.floor((n%8000)/400), v = Math.floor((n%400)/20), r = n%20;
+  if (x) g.push({t: ncnt(x,true).concat([['xiquipili','xikipili']]), v:x*8000, k:'x'});
+  if (t) g.push({t: ncnt(t,true).concat([['tsontli','tsontli']]), v:t*400, k:'t'});
+  if (v){ let tk; if (NV[v]) tk=[NV[v]]; else if (v>=6 && v<=9) tk=ncnt(v,true).concat([['poali','poali']]); else tk=ncnt(v).concat([['tlapohuali','tlapouali']]); g.push({t:tk, v:v*20, k:'v'}); }
+  if (r) g.push({t: ncnt(r), v:r, k:'r'});
+  return g;
+}
+function nword(n, hc){ const i = hc?1:0; return ngroups(n).map(g=>g.t.map(x=>x[i]).join(' ')).join(' uan '); }
+function nHTML(n){ return ngroups(n).map(g=>'<span class="ng ng-'+g.k+'">'+g.t.map(x=>x[0]).join(' ')+'</span>').join(' <span class="uan">uan</span> '); }
+function nSum(n){ if (n===0) return 'nada'; const parts=[]; ngroups(n).forEach(x=>{ if (x.k==='r' && x.v>10 && x.v!==15){ const b=x.v>15?15:10; parts.push(b, x.v-b); } else parts.push(x.v); }); return parts.length>1 ? parts.map(v=>v.toLocaleString('es-MX')).join(' + ')+' = '+n.toLocaleString('es-MX') : n.toLocaleString('es-MX'); }
+function rblock(n){ const r=n%20; return r===0?'b0':r<5?'b1':r<10?'b2':r<15?'b3':'b4'; }
+window.nword = nword;
+
+R.numgrid = (c, s) => {
+  let mode = 'v20', sel = 73;
+  const panel = el('div',{class:'npanel','aria-live':'polite'});
+  const wrap = el('div',{class:'ngridwrap'});
+  const sw = el('div',{class:'bar'},
+    el('button',{class:'btn primary',type:'button',onclick:()=>{mode='v20';draw();}},'20 × 5 (por veintenas)'),
+    el('button',{class:'btn',type:'button',onclick:()=>{mode='d10';draw();}},'10 × 10 (decimal)'));
+  function show(n){ sel=n; panel.innerHTML='<div class="nbig">'+n+'</div><div class="nw">'+nHTML(n)+'</div><div class="nsum">'+nSum(n)+'</div><div class="nhc">Hilario Cruz escribe: <i>'+nword(n,true)+'</i></div>'+(n===0?'<div class="note">No hay cifra «cero» en la serie; <i>axtlen</i> significa «nada» (diccionario de Chicontepec).</div>':''); wrap.querySelectorAll('.nc').forEach(b=>b.classList.toggle('sel', +b.dataset.n===n)); }
+  function cell(n){ return el('button',{class:'nc '+rblock(n),type:'button','data-n':n,onclick:()=>show(n)}, String(n)); }
+  function draw(){
+    sw.children[0].className = 'btn'+(mode==='v20'?' primary':''); sw.children[1].className = 'btn'+(mode==='d10'?' primary':'');
+    wrap.innerHTML='';
+    const tb = el('table',{class:'ngrid '+mode});
+    if (mode==='v20'){
+      tb.append(el('tr',null, el('th',null,''), ...[0,1,2,3,4].map(c=>el('th',{html: c? NV[c][0] : '—'}))));
+      for (let r=0;r<20;r++) tb.append(el('tr',null, el('th',{class:'rh'},'+'+r), ...[0,1,2,3,4].map(c=>el('td',null,cell(20*c+r)))));
+    } else {
+      for (let d=0; d<10; d++) tb.append(el('tr',null, ...[0,1,2,3,4,5,6,7,8,9].map(u=>el('td',null,cell(10*d+u)))));
+    }
+    wrap.append(tb); show(sel);
+  }
+  c.append(sw, el('div',{class:'nlegend',html:'<span class="nc b1">1–4</span> <span class="nc b2">5–9</span> <span class="nc b3">10–14</span> <span class="nc b4">15–19</span> <span class="muted">dentro de cada veintena · toca un número</span>'}), panel, wrap);
+  draw();
+};
+
+R.numgen = (c, s) => {
+  const ranges = [['0 – 99',0,99],['100 – 999',100,999],['1 000 – 9 999',1000,9999],['10 000 – 159 999',10000,159999]];
+  let rg = 0, n = 0, dir = 'd2n', shown = false;
+  const sel = el('select',{'aria-label':'Rango',onchange:e=>{rg=+e.target.value; nuevo();}}, ...ranges.map((r,i)=>el('option',{value:i},r[0])));
+  const dsel = el('select',{'aria-label':'Dirección',onchange:e=>{dir=e.target.value; nuevo();}}, el('option',{value:'d2n'},'cifra → náhuatl'), el('option',{value:'n2d'},'náhuatl → cifra'));
+  const face = el('div',{class:'fc-face'}), back = el('div',{class:'fc-back'});
+  const bShow = el('button',{class:'btn primary',type:'button',onclick:()=>{shown=true; draw();}},'Mostrar');
+  function nuevo(){ const r = ranges[rg]; n = r[1] + Math.floor(Math.random()*(r[2]-r[1]+1)); shown=false; draw(); }
+  function draw(){
+    face.innerHTML = dir==='d2n' ? '<div class="nbig">'+n.toLocaleString('es-MX')+'</div>' : '<div class="nw">'+nHTML(n)+'</div>';
+    back.innerHTML = shown ? (dir==='d2n' ? '<div class="nw">'+nHTML(n)+'</div>' : '<div class="nbig">'+n.toLocaleString('es-MX')+'</div>')+'<div class="nsum">'+nSum(n)+'</div>' : '';
+    bShow.hidden = shown;
+  }
+  c.append(el('div',{class:'bar'},sel,dsel), el('div',{class:'fc'},face,back), el('div',{class:'bar'},bShow, el('button',{class:'btn',type:'button',onclick:nuevo},'Otro número')));
+  nuevo();
 };
 
 function rerender(c, s, g){ c.innerHTML=''; R[s.type](c, s, g); }

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2b · Cuadro de números · Aprendizaje de náhuatl</title>
+<style>:root{--ink:#1f2328;--muted:#5b6470;--line:#e3e6ea;--soft:#f6f7f9;--acc:#9a3412;--acc2:#7c2d12;--blue:#1d4ed8;--good:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.nav{display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .8rem;max-width:960px;margin:0 auto;scrollbar-width:thin}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.88rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:999px}
+.nav a.cur{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:960px;margin:0 auto;padding:1rem .9rem 3rem}
+h1{font-size:1.55rem;line-height:1.25;margin:.4rem 0 .3rem;color:var(--acc2)}
+h2{font-size:1.2rem;margin:0 0 .5rem;color:var(--acc2)}
+h3{font-size:1.05rem;margin:.2rem 0 .4rem}
+.lead{color:var(--muted);margin:.2rem 0 1rem}
+.sec{border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0;background:#fff}
+.intro{color:var(--muted);margin-top:0}
+.muted{color:var(--muted);font-size:.92rem}
+.info table{border-collapse:collapse;width:100%;font-size:.95rem;margin:.4rem 0}
+.info th,.info td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+.info th{background:var(--soft)}
+.tablewrap{overflow-x:auto}
+.info ul,.info ol{padding-left:1.2rem}
+.tip{background:var(--soft);border-left:4px solid var(--acc);padding:.6rem .8rem;border-radius:6px;margin:.6rem 0}
+/* morfemas */
+.m{font-weight:600}
+.m.suj{color:#1d4ed8}.m.pos{color:#7e22ce}.m.ref{color:#c2410c}.m.obj{color:#be185d}.m.suf{color:#0e7490}.m.r{color:#111}
+.sep{color:#9aa1ab;margin:0 1px}
+.legend span{display:inline-block;margin:.15rem .5rem .15rem 0;font-size:.9rem}
+.syl .dot{color:#9aa1ab;margin:0 1px}
+.ton{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+/* vocabulario */
+.vgroup{border:1px solid var(--line);border-radius:10px;margin:.6rem 0;padding:.2rem .7rem}
+.vgroup>summary{cursor:pointer;font-weight:600;padding:.45rem 0}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem;padding:.3rem 0 .7rem}
+.vcard{border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem}
+.vcard.extra{border-style:dashed}
+.vw{font-size:1.2rem;font-weight:500}
+.vs{font-size:1rem;margin:.15rem 0}
+.ves{color:var(--ink)}
+.vg{color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.badge{font-size:.78rem;color:#92400e;margin-top:.35rem}
+/* botones */
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0;align-items:center}
+.btn{font:inherit;font-size:.95rem;padding:.5rem 1rem;border-radius:10px;border:1px solid #c9ced4;background:#fff;color:var(--ink);cursor:pointer;min-height:42px}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ok{border-color:var(--good);color:var(--good)}
+select,input[type=text]{font:inherit;font-size:16px;padding:.45rem .5rem;border:1px solid #c9ced4;border-radius:8px;background:#fff;max-width:100%}
+.dirsel{min-height:42px}
+/* qcm */
+fieldset.q{border:1px solid var(--line);border-radius:10px;margin:.6rem 0;padding:.5rem .8rem}
+.q legend{font-weight:600;padding:0 .3rem}
+div.q{border:1px solid var(--line);border-radius:10px;margin:.6rem 0;padding:.6rem .8rem}
+.qp{font-weight:600}
+.opt{display:flex;gap:.4rem;align-items:flex-start;padding:.35rem .2rem;border-radius:8px;cursor:pointer}
+.opt input{margin-top:.35rem}
+.lt{font-weight:600;min-width:1.4rem}
+.fb{margin-top:.35rem;font-size:.95rem}
+.fb.inline{margin-left:.4rem}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.note{color:var(--muted);font-size:.9rem;margin-top:.2rem}
+.score{display:none;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.score.show{display:block}
+/* relacionar */
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.mr select{width:100%}
+@media (max-width:560px){.mrow{grid-template-columns:1fr}.ml{font-weight:600}}
+/* construir */
+.ans{min-height:48px;border:2px dashed #cfd4da;border-radius:10px;padding:.35rem;display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0;align-items:center}
+.ph{color:#9aa1ab;font-size:.9rem}
+.bank{display:flex;flex-wrap:wrap;gap:.35rem}
+.tile{font:inherit;font-size:1rem;padding:.4rem .7rem;border-radius:8px;border:1px solid #c9ced4;background:#fff;cursor:pointer;min-height:40px}
+.tile.on{border-color:var(--acc);color:var(--acc2);font-weight:600}
+.prev{color:var(--muted);font-size:.95rem;min-height:1.2em}
+/* ordenar */
+.oans{padding-left:1.4rem;min-height:2rem}
+.oans li{margin:.25rem 0}
+.obank{display:flex;flex-direction:column;gap:.35rem;margin:.6rem 0}
+.line{font:inherit;text-align:left;padding:.5rem .7rem;border-radius:8px;border:1px solid #c9ced4;background:#fff;cursor:pointer;width:100%}
+.line.on{border-color:var(--acc)}
+.sol{margin:.3rem 0;padding-left:1.4rem}
+/* escribir */
+.irow{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.iin{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;margin-top:.25rem}
+.iin input{flex:1 1 200px}
+/* tarjetas */
+.fc{border:1px solid var(--line);border-radius:14px;min-height:150px;padding:1rem;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.5rem}
+.fc-face{font-size:1.5rem}
+.fc-left{color:var(--muted);font-size:.9rem}
+/* memorama */
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+@media (max-width:420px){.memo{grid-template-columns:repeat(3,1fr)}}
+.mc{font:inherit;min-height:74px;border-radius:10px;border:1px solid #c9ced4;background:var(--soft);cursor:pointer;padding:.3rem;font-size:.92rem;word-break:break-word}
+.mc .mc-in{visibility:hidden}
+.mc.open,.mc.done{background:#fff}
+.mc.open .mc-in,.mc.done .mc-in{visibility:visible}
+.mc.done{border-color:var(--good);color:var(--good)}
+/* árbol */
+.treewrap{max-width:560px;margin:0 auto}
+svg.tree{width:100%;height:auto}
+svg.tree line.kin{stroke:#8b949e;stroke-width:1.6}
+svg.tree line.couple{stroke:#8b949e;stroke-width:1.6;stroke-dasharray:4 3}
+svg.tree circle.node{fill:#fff;stroke:#8b949e;stroke-width:1.5}
+svg.tree circle.me{fill:#fff;stroke:var(--acc);stroke-width:3}
+svg.tree .tlab{font-size:13px;font-weight:700;fill:#1f2328}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.3rem .8rem}
+.trow{display:flex;align-items:center;gap:.4rem;padding:.3rem 0}
+.tnum{min-width:3rem;font-weight:700}
+/* diálogos */
+.dlg{margin:.4rem 0 1rem}
+.dl{border-bottom:1px solid var(--line);padding:.35rem 0}
+.dl summary{cursor:pointer}
+.gl{padding:.3rem 0 .3rem 1rem}
+.model{margin-top:.5rem;border:1px solid var(--line);border-radius:10px;padding:.4rem .8rem}
+.model summary{cursor:pointer;font-weight:600}
+/* resumen */
+table.sum{border-collapse:collapse;width:100%;font-size:.95rem}
+table.sum th,table.sum td{border:1px solid var(--line);padding:.4rem .5rem}
+table.sum th{background:var(--soft);text-align:left}
+table.sum tfoot td{font-weight:700;background:var(--soft)}
+.num{text-align:center;width:4.5rem}
+.pct{font-weight:700;margin:.4rem 0 0}
+.modlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.7rem;padding:0;list-style:none}
+.modlist a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.8rem}
+.modlist a b{color:var(--acc2)}
+.next{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.next a{color:var(--acc2)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
+.wrap{max-width:960px;margin:0 auto;padding:0 .9rem 1rem}
+.vo{font-size:.9rem;margin-top:.35rem;padding-top:.35rem;border-top:1px dotted var(--line);line-height:1.45}
+.fc .vo{text-align:left}
+.src{color:var(--muted);font-size:.82rem}
+.badge.okb{color:#1d4ed8}
+/* números */
+.ngridwrap{overflow-x:auto}
+table.ngrid{border-collapse:separate;border-spacing:3px;margin:.3rem auto}
+table.ngrid th{font-size:.78rem;font-weight:600;color:var(--muted);padding:.1rem .2rem;text-align:center}
+table.ngrid th.rh{text-align:right}
+table.ngrid td{padding:0}
+.nc{font:inherit;font-size:.92rem;min-width:44px;min-height:36px;border:1px solid var(--line);border-radius:7px;cursor:pointer;color:var(--ink);display:inline-block;text-align:center;padding:.2rem .3rem}
+table.ngrid.v20 .nc{min-width:52px}
+.nc.b0{background:#fff;font-weight:700}.nc.b1{background:#f1f4fb}.nc.b2{background:#fbf4ea}.nc.b3{background:#f4eff9}.nc.b4{background:#f9eff1}
+.nc.sel{outline:3px solid var(--acc);outline-offset:1px}
+.nlegend{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 .6rem}
+.nlegend .nc{min-height:28px;cursor:default;font-size:.8rem}
+.npanel{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.4rem 0 .6rem;min-height:120px}
+.nbig{font-size:2rem;font-weight:700;color:var(--acc2);line-height:1.1}
+.nw{font-size:1.15rem;margin:.25rem 0}
+.ng{font-weight:600;border-bottom:3px solid #c9ced4;padding-bottom:1px}
+.ng-x{border-color:#7e22ce}.ng-t{border-color:#be185d}.ng-v{border-color:#1d4ed8}.ng-r{border-color:#c2410c}
+.uan{color:var(--muted)}
+.nsum{color:var(--muted)}
+.nhc{font-size:.88rem;color:var(--muted);margin-top:.2rem}
+.nlist{columns:2 260px;column-gap:1.4rem;padding-left:0;list-style:none;margin:.3rem 0}
+.nlist li{break-inside:avoid;padding:.18rem 0;border-bottom:1px dotted var(--line)}
+.nlist b{display:inline-block;min-width:2.6rem;color:var(--acc2)}
+table.ngrid.d10{border-spacing:2px}
+table.ngrid.d10 .nc{min-width:31px;padding:.2rem 0;font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Módulos"><a href="index.html">Inicio</a><a href="0-dialogos.html">0 · Diálogos</a><a href="1-presentarse.html">1 · Presentarse</a><a href="2-edad-numeros.html">2 · Edad y números</a><a href="2b-cuadro-numeros.html" class="cur">2b · Cuadro de números</a><a href="3-describirse.html">3 · Describirse</a><a href="4-familia.html">4 · Mi familia</a><a href="5-relacionarse.html">5 · Conocer a alguien</a></nav></header>
+<main id="main">
+<h1>2b · Cuadro de números</h1>
+<p class="lead">Del 0 al 99, y después el reto: centenas y millares. Todo se arma con diez ladrillos.</p>
+</main>
+<div class="wrap"><div class="next"><a href="2-edad-numeros.html">← 2 · Edad y números</a><a href="3-describirse.html">3 · Describirse →</a></div></div>
+<footer>Aprendizaje de náhuatl · variante de la Huasteca (material Chaneuani)</footer>
+<script>window.PAGE={"title": "2b · Cuadro de números", "lead": "Del 0 al 99, y después el reto: centenas y millares. Todo se arma con diez ladrillos.", "sections": [{"type": "html", "title": "Los ladrillos", "html": "\n<div class=\"tablewrap\"><table><tr><th>Valor<\/th><th>Ladrillo<\/th><th>Para recordar<\/th><\/tr>\n<tr><td>1 · 2 · 3 · 4<\/td><td>se · ome · eyi · nahui<\/td><td>las unidades básicas<\/td><\/tr>\n<tr><td>5<\/td><td>macuili<\/td><td><i>mā(itl)<\/i> mano + <i>cui<\/i> tomar: una mano<\/td><\/tr>\n<tr><td>6 · 7 · 8 · 9<\/td><td>chicuase · chicome · chicueyi · chicnahui<\/td><td><i>chic(o)-<\/i> «de lado» + 1, 2, 3, 4: la otra mano<\/td><\/tr>\n<tr><td>10<\/td><td>mahtlactli<\/td><td>«dos veces cinco»: las dos manos<\/td><\/tr>\n<tr><td>15<\/td><td>caxtoli<\/td><td>manos + un pie<\/td><\/tr>\n<tr><td>20<\/td><td><span class=\"ng ng-v\">poali<\/span><\/td><td><i>pōhua<\/i> contar: «una cuenta» = manos y pies<\/td><\/tr>\n<tr><td>400<\/td><td><span class=\"ng ng-t\">tsontli<\/span><\/td><td>20 × 20; <i>tzontli<\/i> también es «cabello»: incontables<\/td><\/tr>\n<tr><td>8 000<\/td><td><span class=\"ng ng-x\">xiquipili<\/span><\/td><td>20 × 400; <i>xiquipilli<\/i> = «costal» (De Wolf)<\/td><\/tr><\/table><\/div>\n<div class=\"tip\"><b>La regla.<\/b> Un número se dice de lo grande a lo pequeño, unido con <i>uan<\/i> («y»):<br>\n<span class=\"ng ng-x\">costales<\/span> uan <span class=\"ng ng-t\">cuatrocientos<\/span> uan <span class=\"ng ng-v\">veintenas<\/span> uan <span class=\"ng ng-r\">resto (0–19)<\/span><br>\nEl resto se arma siempre igual: 1–4, 5, 5+n, 10, 10+n, 15, 15+n.<br>\nEjemplo: <b>73<\/b> = 60 + 10 + 3 = <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan eyi<\/span><\/div>\n<p class=\"muted\">Fuente: la serie completa del diccionario de Hilario Cruz (hasta 100 000). Las formas se generan con una regla que comprobé contra cada uno de los 99 números de esa lista, sin diferencias. Los marcados «✓ H. Cruz» están tal cual en el diccionario; los marcados «(regla)», no. Escribo con las letras del sitio: Hilario Cruz escribe <i>yeyi, naui, makuili, ma’tlaktli, kaxtoli, ye’poali, najpoali<\/i>. El cero no existe como cifra en la serie; <i>axtlen<\/i> = «nada» (Chicontepec).<\/p>"}, {"type": "numgrid", "title": "Cuadro interactivo del 0 al 99", "intro": "Con <b>20 × 5<\/b> cada columna es una veintena y cada fila repite el mismo resto: verás que el náhuatl cuenta de veinte en veinte. Con <b>10 × 10<\/b> los colores muestran cómo se rompe nuestro sistema decimal."}, {"type": "html", "title": "Lista completa del 0 al 99", "html": "<details class=\"vgroup\" open><summary>de 0 a 19<\/summary><ul class=\"nlist\"><li><b>0<\/b> <span class=\"ng ng-r\">axtlen<\/span><\/li><li><b>1<\/b> <span class=\"ng ng-r\">se<\/span><\/li><li><b>2<\/b> <span class=\"ng ng-r\">ome<\/span><\/li><li><b>3<\/b> <span class=\"ng ng-r\">eyi<\/span><\/li><li><b>4<\/b> <span class=\"ng ng-r\">nahui<\/span><\/li><li><b>5<\/b> <span class=\"ng ng-r\">macuili<\/span><\/li><li><b>6<\/b> <span class=\"ng ng-r\">chicuase<\/span><\/li><li><b>7<\/b> <span class=\"ng ng-r\">chicome<\/span><\/li><li><b>8<\/b> <span class=\"ng ng-r\">chicueyi<\/span><\/li><li><b>9<\/b> <span class=\"ng ng-r\">chicnahui<\/span><\/li><li><b>10<\/b> <span class=\"ng ng-r\">mahtlactli<\/span><\/li><li><b>11<\/b> <span class=\"ng ng-r\">mahtlactli uan se<\/span><\/li><li><b>12<\/b> <span class=\"ng ng-r\">mahtlactli uan ome<\/span><\/li><li><b>13<\/b> <span class=\"ng ng-r\">mahtlactli uan eyi<\/span><\/li><li><b>14<\/b> <span class=\"ng ng-r\">mahtlactli uan nahui<\/span><\/li><li><b>15<\/b> <span class=\"ng ng-r\">caxtoli<\/span><\/li><li><b>16<\/b> <span class=\"ng ng-r\">caxtoli uan se<\/span><\/li><li><b>17<\/b> <span class=\"ng ng-r\">caxtoli uan ome<\/span><\/li><li><b>18<\/b> <span class=\"ng ng-r\">caxtoli uan eyi<\/span><\/li><li><b>19<\/b> <span class=\"ng ng-r\">caxtoli uan nahui<\/span><\/li><\/ul><\/details><details class=\"vgroup\"><summary>de 20 a 39 · sempoali<\/summary><ul class=\"nlist\"><li><b>20<\/b> <span class=\"ng ng-v\">sempoali<\/span><\/li><li><b>21<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">se<\/span><\/li><li><b>22<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">ome<\/span><\/li><li><b>23<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">eyi<\/span><\/li><li><b>24<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">nahui<\/span><\/li><li><b>25<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">macuili<\/span><\/li><li><b>26<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicuase<\/span><\/li><li><b>27<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicome<\/span><\/li><li><b>28<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicueyi<\/span><\/li><li><b>29<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicnahui<\/span><\/li><li><b>30<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli<\/span><\/li><li><b>31<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan se<\/span><\/li><li><b>32<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan ome<\/span><\/li><li><b>33<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan eyi<\/span><\/li><li><b>34<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan nahui<\/span><\/li><li><b>35<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli<\/span><\/li><li><b>36<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan se<\/span><\/li><li><b>37<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan ome<\/span><\/li><li><b>38<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan eyi<\/span><\/li><li><b>39<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan nahui<\/span><\/li><\/ul><\/details><details class=\"vgroup\"><summary>de 40 a 59 · ompoali<\/summary><ul class=\"nlist\"><li><b>40<\/b> <span class=\"ng ng-v\">ompoali<\/span><\/li><li><b>41<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">se<\/span><\/li><li><b>42<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">ome<\/span><\/li><li><b>43<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">eyi<\/span><\/li><li><b>44<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">nahui<\/span><\/li><li><b>45<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">macuili<\/span><\/li><li><b>46<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicuase<\/span><\/li><li><b>47<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicome<\/span><\/li><li><b>48<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicueyi<\/span><\/li><li><b>49<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicnahui<\/span><\/li><li><b>50<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli<\/span><\/li><li><b>51<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan se<\/span><\/li><li><b>52<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan ome<\/span><\/li><li><b>53<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan eyi<\/span><\/li><li><b>54<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan nahui<\/span><\/li><li><b>55<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli<\/span><\/li><li><b>56<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan se<\/span><\/li><li><b>57<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan ome<\/span><\/li><li><b>58<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan eyi<\/span><\/li><li><b>59<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan nahui<\/span><\/li><\/ul><\/details><details class=\"vgroup\"><summary>de 60 a 79 · yehpoali<\/summary><ul class=\"nlist\"><li><b>60<\/b> <span class=\"ng ng-v\">yehpoali<\/span><\/li><li><b>61<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">se<\/span><\/li><li><b>62<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">ome<\/span><\/li><li><b>63<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">eyi<\/span><\/li><li><b>64<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">nahui<\/span><\/li><li><b>65<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">macuili<\/span><\/li><li><b>66<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicuase<\/span><\/li><li><b>67<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicome<\/span><\/li><li><b>68<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicueyi<\/span><\/li><li><b>69<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicnahui<\/span><\/li><li><b>70<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli<\/span><\/li><li><b>71<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan se<\/span><\/li><li><b>72<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan ome<\/span><\/li><li><b>73<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan eyi<\/span><\/li><li><b>74<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan nahui<\/span><\/li><li><b>75<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli<\/span><\/li><li><b>76<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan se<\/span><\/li><li><b>77<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan ome<\/span><\/li><li><b>78<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan eyi<\/span><\/li><li><b>79<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan nahui<\/span><\/li><\/ul><\/details><details class=\"vgroup\"><summary>de 80 a 99 · nahpoali<\/summary><ul class=\"nlist\"><li><b>80<\/b> <span class=\"ng ng-v\">nahpoali<\/span><\/li><li><b>81<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">se<\/span><\/li><li><b>82<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">ome<\/span><\/li><li><b>83<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">eyi<\/span><\/li><li><b>84<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">nahui<\/span><\/li><li><b>85<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">macuili<\/span><\/li><li><b>86<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicuase<\/span><\/li><li><b>87<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicome<\/span><\/li><li><b>88<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicueyi<\/span><\/li><li><b>89<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicnahui<\/span><\/li><li><b>90<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli<\/span><\/li><li><b>91<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan se<\/span><\/li><li><b>92<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan ome<\/span><\/li><li><b>93<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan eyi<\/span><\/li><li><b>94<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">mahtlactli uan nahui<\/span><\/li><li><b>95<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli<\/span><\/li><li><b>96<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan se<\/span><\/li><li><b>97<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan ome<\/span><\/li><li><b>98<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan eyi<\/span><\/li><li><b>99<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">caxtoli uan nahui<\/span><\/li><\/ul><\/details>"}, {"type": "html", "title": "Reto 1: las centenas", "html": "\n<div class=\"tip\">Sigue contando veintenas: <b>100<\/b> = 5 × 20 = <i>mahcuilpoali<\/i> (Chicontepec: <i>mācuīlpōhualli<\/i>, «cinco veces veinte»). <b>200<\/b> = 10 × 20 = <i>mahtlacpoali<\/i>. <b>300<\/b> = 15 × 20 = <i>caxtolpoali<\/i>.<br>\nDe 11 a 19 veintenas se usa <i>tlapohuali<\/i>: 220 = <i>mahtlactli uan se tlapohuali<\/i> (11 × 20).<br>\nA las 20 veintenas (400) cambia el ladrillo: <i>se tsontli<\/i>.<\/div>\n<h3>De 20 en 20 hasta 400<\/h3><ul class=\"nlist\"><li><b>20<\/b> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>40<\/b> <span class=\"ng ng-v\">ompoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>60<\/b> <span class=\"ng ng-v\">yehpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>80<\/b> <span class=\"ng ng-v\">nahpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>100<\/b> <span class=\"ng ng-v\">mahcuilpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>120<\/b> <span class=\"ng ng-v\">chicuasen poali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>140<\/b> <span class=\"ng ng-v\">chicome poali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>160<\/b> <span class=\"ng ng-v\">chicueyi poali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>180<\/b> <span class=\"ng ng-v\">chicnahui poali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>200<\/b> <span class=\"ng ng-v\">mahtlacpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>220<\/b> <span class=\"ng ng-v\">mahtlactli uan se tlapohuali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>240<\/b> <span class=\"ng ng-v\">mahtlactli uan ome tlapohuali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>260<\/b> <span class=\"ng ng-v\">mahtlactli uan eyi tlapohuali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>280<\/b> <span class=\"ng ng-v\">mahtlactli uan nahui tlapohuali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>300<\/b> <span class=\"ng ng-v\">caxtolpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>320<\/b> <span class=\"ng ng-v\">caxtoli uan se tlapohuali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>340<\/b> <span class=\"ng ng-v\">caxtoli uan ome tlapohuali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>360<\/b> <span class=\"ng ng-v\">caxtoli uan eyi tlapohuali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>380<\/b> <span class=\"ng ng-v\">caxtoli uan nahui tlapohuali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>400<\/b> <span class=\"ng ng-t\">se tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><\/ul>\n<h3>Las centenas<\/h3><ul class=\"nlist\"><li><b>100<\/b> <span class=\"ng ng-v\">mahcuilpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>200<\/b> <span class=\"ng ng-v\">mahtlacpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>300<\/b> <span class=\"ng ng-v\">caxtolpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>400<\/b> <span class=\"ng ng-t\">se tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>500<\/b> <span class=\"ng ng-t\">se tsontli<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-v\">mahcuilpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>600<\/b> <span class=\"ng ng-t\">se tsontli<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-v\">mahtlacpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>700<\/b> <span class=\"ng ng-t\">se tsontli<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-v\">caxtolpoali<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>800<\/b> <span class=\"ng ng-t\">ome tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>900<\/b> <span class=\"ng ng-t\">ome tsontli<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-v\">mahcuilpoali<\/span> <span class=\"src\">(regla)<\/span><\/li><\/ul>"}, {"type": "html", "title": "Reto 2: los millares", "html": "\n<div class=\"tip\">Ya no hay ladrillo para 1 000: se arma con <i>tsontli<\/i> (400) y veintenas. <b>1 000<\/b> = 800 + 200 = <i>ome tsontli uan mahtlacpoali<\/i>. A los 20 <i>tsontli<\/i> (8 000) llega el último ladrillo: <i>se xiquipili<\/i>, «un costal».<br>\nEn náhuatl clásico, los números grandes se unen con <i>ipan<\/i> («encima de») en vez de <i>uan<\/i>: <i>centzontli ipan mahtlacpohualli<\/i> = 600 (De Wolf).<\/div>\n<ul class=\"nlist\"><li><b>400<\/b> <span class=\"ng ng-t\">se tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>800<\/b> <span class=\"ng ng-t\">ome tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>1 000<\/b> <span class=\"ng ng-t\">ome tsontli<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-v\">mahtlacpoali<\/span> <span class=\"src\">(regla)<\/span><\/li><li><b>1 200<\/b> <span class=\"ng ng-t\">eyi tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>2 000<\/b> <span class=\"ng ng-t\">macuili tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>2 026<\/b> <span class=\"ng ng-t\">macuili tsontli<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-v\">sempoali<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-r\">chicuase<\/span> <span class=\"src\">(regla)<\/span><\/li><li><b>4 000<\/b> <span class=\"ng ng-t\">mahtlactli tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>6 000<\/b> <span class=\"ng ng-t\">caxtoli tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>7 600<\/b> <span class=\"ng ng-t\">caxtoli uan nahui tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>8 000<\/b> <span class=\"ng ng-x\">se xiquipili<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>8 400<\/b> <span class=\"ng ng-x\">se xiquipili<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-t\">se tsontli<\/span> <span class=\"src\">(regla)<\/span><\/li><li><b>10 000<\/b> <span class=\"ng ng-x\">se xiquipili<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-t\">macuili tsontli<\/span> <span class=\"src\">(regla)<\/span><\/li><li><b>16 000<\/b> <span class=\"ng ng-x\">ome xiquipili<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>90 000<\/b> <span class=\"ng ng-x\">mahtlactli uan se xiquipili<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-t\">macuili tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><li><b>100 000<\/b> <span class=\"ng ng-x\">mahtlactli uan ome xiquipili<\/span> <span class=\"uan\">uan<\/span> <span class=\"ng ng-t\">mahtlactli tsontli<\/span> <span class=\"src\">✓ H. Cruz<\/span><\/li><\/ul>\n<p class=\"muted\">2 026 = el año en curso: 5 × 400 + 20 + 6.<\/p>"}, {"type": "numgen", "title": "Practica con números al azar", "intro": "Elige el rango; di el número en voz alta antes de tocar «Mostrar». No se califica."}, {"type": "match", "title": "Del 11 al 19", "pairs": [["11", "mahtlactli uan se"], ["12", "mahtlactli uan ome"], ["13", "mahtlactli uan eyi"], ["14", "mahtlactli uan nahui"], ["15", "caxtoli"], ["16", "caxtoli uan se"], ["17", "caxtoli uan ome"], ["18", "caxtoli uan eyi"], ["19", "caxtoli uan nahui"]]}, {"type": "build", "title": "Arma el número (0–99)", "intro": "Toca las palabras en orden. Sobran algunas.", "items": [{"p": "37", "t": ["sempoali", "uan", "caxtoli", "uan", "ome"], "x": ["ompoali", "chicome"], "w": true}, {"p": "56", "t": ["ompoali", "uan", "caxtoli", "uan", "se"], "x": ["sempoali", "chicuase"], "w": true}, {"p": "64", "t": ["yehpoali", "uan", "nahui"], "x": ["ompoali", "mahtlactli"], "w": true}, {"p": "73", "t": ["yehpoali", "uan", "mahtlactli", "uan", "eyi"], "x": ["caxtoli", "nahpoali"], "w": true}, {"p": "88", "t": ["nahpoali", "uan", "chicueyi"], "x": ["yehpoali", "eyi"], "w": true}, {"p": "99", "t": ["nahpoali", "uan", "caxtoli", "uan", "nahui"], "x": ["mahtlactli", "chicnahui"], "w": true}]}, {"type": "input", "title": "Escríbelo en cifras (0–99)", "items": [{"p": "ompoali uan macuili", "a": ["45"]}, {"p": "ompoali uan caxtoli uan eyi", "a": ["58"]}, {"p": "yehpoali uan caxtoli uan ome", "a": ["77"]}, {"p": "nahpoali uan mahtlactli uan se", "a": ["91"]}, {"p": "yehpoali uan chicuase", "a": ["66"]}]}, {"type": "mcq", "title": "Centenas y millares", "items": [{"q": "100", "o": ["mahcuilpoali", "mahtlacpoali", "macuili tsontli"]}, {"q": "300", "o": ["caxtolpoali", "caxtoli tsontli", "caxtoli uan se tlapohuali"]}, {"q": "260", "o": ["mahtlactli uan eyi tlapohuali", "mahtlactli uan eyi tsontli", "mahtlacpoali uan eyi"]}, {"q": "800", "o": ["ome tsontli", "ompoali", "ome xiquipili"]}, {"q": "8 000", "o": ["se xiquipili", "se tsontli", "mahtlactli tsontli"]}, {"q": "1 000", "o": ["ome tsontli uan mahtlacpoali", "macuili tsontli", "eyi tsontli"], "n": "<i>macuili tsontli<\/i> = 2 000; <i>eyi tsontli<\/i> = 1 200."}]}, {"type": "build", "title": "Reto: arma centenas y millares", "items": [{"p": "120", "t": ["chicuasen", "poali"], "x": ["chicuase", "tsontli"], "w": true}, {"p": "500", "t": ["se", "tsontli", "uan", "mahcuilpoali"], "x": ["macuili", "ome"], "w": true}, {"p": "520", "t": ["se", "tsontli", "uan", "chicuasen", "poali"], "x": ["mahtlacpoali", "chicuase"], "w": true}, {"p": "2 000", "t": ["macuili", "tsontli"], "x": ["xiquipili", "poali"], "w": true}, {"p": "8 400", "t": ["se", "xiquipili", "uan", "se", "tsontli"], "x": ["ome", "sempoali"], "w": true}]}, {"type": "input", "title": "Escríbelo en cifras (centenas y millares)", "items": [{"p": "se tsontli uan mahcuilpoali", "a": ["500"]}, {"p": "eyi tsontli", "a": ["1200", "1 200"]}, {"p": "mahtlactli tsontli", "a": ["4000", "4 000"]}, {"p": "se xiquipili", "a": ["8000", "8 000"]}]}, {"type": "prod", "title": "Producción: los números de tu día", "items": ["Cuenta en voz alta de 20 en 20 hasta 400.", "Di el año en curso: 2026.", "En tu cuaderno, escribe en náhuatl diez números de tu día (precios, horas, páginas, tu edad)."], "model": "<p><i>macuili tsontli uan sempoali uan chicuase<\/i> = 2026<\/p>"}]};</script>
+<script>/* Motor de actividades — Aprendizaje de náhuatl */
+(function(){
+"use strict";
+const D = window.PAGE;
+const graded = [];
+const $ = (s, r=document) => r.querySelector(s);
+
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    if (k === 'class') e.className = attrs[k];
+    else if (k === 'html') e.innerHTML = attrs[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  for (const k of kids){ if (k == null) continue; e.append(k.nodeType ? k : document.createTextNode(k)); }
+  return e;
+}
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,''); }
+const L = 'abcdefghij';
+
+/* ---------- sílabas y acento ---------- */
+const V = 'aeiou';
+function units(w){
+  const s = w.toLowerCase(), out = []; let i = 0;
+  while (i < s.length){
+    const c = s[i], n = s[i+1] || '', n2 = s[i+2] || '', two = s.substr(i,2);
+    if (two==='tl'||two==='ts'||two==='ch'){ out.push({t:'C',s:w.substr(i,2)}); i+=2; continue; }
+    if ((two==='qu'||two==='gu') && 'ei'.includes(n2) && n2){ out.push({t:'C',s:w.substr(i,2)}); i+=2; continue; }
+    if ((two==='cu'||two==='hu') && n2 && V.includes(n2)){ out.push({t:'C',s:w.substr(i,2)}); i+=2; continue; }
+    if (c==='u' && n && V.includes(n) && n!=='u'){ out.push({t:'C',s:w[i]}); i++; continue; }
+    out.push({t: V.includes(c) ? 'V' : 'C', s: w[i]}); i++;
+  }
+  return out;
+}
+function syll(word){
+  const u = units(word), vi = [];
+  u.forEach((x,i)=>{ if (x.t==='V') vi.push(i); });
+  if (vi.length <= 1) return [word];
+  const syl = []; let start = 0;
+  for (let k=0;k<vi.length-1;k++){
+    const a = vi[k], b = vi[k+1], nc = b-a-1;
+    const cut = nc===0 ? a+1 : b-1;
+    syl.push(u.slice(start,cut).map(x=>x.s).join('')); start = cut;
+  }
+  syl.push(u.slice(start).map(x=>x.s).join(''));
+  return syl;
+}
+function syllHTML(text){
+  return text.split(' ').map(w=>{
+    const s = syll(w);
+    if (s.length < 2) return '<span class="syl"><b class="ton">'+w+'</b></span>';
+    return '<span class="syl">'+s.map((x,i)=> i===s.length-2 ? '<b class="ton">'+x+'</b>' : x).join('<span class="dot">·</span>')+'</span>';
+  }).join(' ');
+}
+/* ---------- morfemas ---------- */
+const CAT = {'>':['suj','sujeto'],'@':['pos','posesivo'],'~':['ref','reflexivo'],'*':['obj','objeto']};
+function segHTML(s){
+  return s.split(' ').map(tok=>{
+    let cls='r', t=tok, last=tok.slice(-1), tip='raíz';
+    if (CAT[last]){ cls=CAT[last][0]; tip=CAT[last][1]; t=tok.slice(0,-1); }
+    else if (tok[0]==='-' && tok.length>1){ cls='suf'; tip='sufijo'; t=tok.slice(1); }
+    return '<span class="m '+cls+'" title="'+tip+'">'+t+'</span>';
+  }).join('<span class="sep">-</span>');
+}
+window.segHTML = segHTML; window.syllHTML = syllHTML;
+
+/* ---------- puntuación ---------- */
+function register(title, max){ const g = {title, max, score:null}; graded.push(g); return g; }
+function updateSummary(){
+  const box = $('#resumen'); if (!box) return;
+  let tot=0, max=0, done=0;
+  const rows = graded.map((g,i)=>{
+    max += g.max; if (g.score!==null){ tot += g.score; done++; }
+    return '<tr><td>'+(i+1)+'. '+g.title+'</td><td class="num">'+(g.score===null?'—':g.score)+'</td><td class="num">'+g.max+'</td></tr>';
+  }).join('');
+  const pct = max ? Math.round(tot*100/max) : 0;
+  const d = new Date();
+  box.innerHTML = '<table class="sum"><thead><tr><th>Ejercicio</th><th>Puntos</th><th>Máx.</th></tr></thead><tbody>'+rows+
+    '</tbody><tfoot><tr><td>Total ('+done+'/'+graded.length+' verificados)</td><td class="num">'+tot+'</td><td class="num">'+max+'</td></tr></tfoot></table>'+
+    '<p class="pct">'+pct+' % · '+d.toLocaleDateString('es-MX')+' '+d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})+'</p>';
+}
+function scoreLine(box, g, score){
+  g.score = score; updateSummary();
+  box.innerHTML = '<b>'+score+' / '+g.max+'</b> '+(score===g.max ? '¡Todo correcto!' : 'Revisa las correcciones y vuelve a intentarlo.');
+  box.className = 'score show';
+}
+function controls(sec, onCheck, onRetry){
+  const res = el('div',{class:'score'});
+  const bar = el('div',{class:'bar'},
+    el('button',{class:'btn primary',type:'button',onclick:()=>onCheck(res)},'Verificar'),
+    el('button',{class:'btn',type:'button',onclick:onRetry},'Reintentar'));
+  return [bar,res];
+}
+
+/* ---------- renderizadores ---------- */
+const R = {};
+
+R.html = (c, s) => { c.append(el('div',{class:'info',html:s.html})); };
+
+R.vocab = (c, s) => {
+  s.groups.forEach(gr=>{
+    const det = el('details',{class:'vgroup'}); if (gr.open) det.open = true;
+    det.append(el('summary',null,gr.title+' ('+gr.items.length+')'));
+    const grid = el('div',{class:'vgrid'});
+    gr.items.forEach(v=>{
+      const card = el('div',{class:'vcard'+(v.x?' extra':'')});
+      card.append(el('div',{class:'vw',html:syllHTML(v.w)}));
+      if (v.s) card.append(el('div',{class:'vs',html:segHTML(v.s)}));
+      card.append(el('div',{class:'ves'},v.es));
+      if (v.g) card.append(el('div',{class:'vg',html:(v.gt==='e'?'<span class="ic" title="etimología">🔤</span> ':'<span class="ic" title="parecido sonoro">🔊</span> ')+v.g}));
+      if (v.o) card.append(el('div',{class:'vo',html:'<b>Origen:</b> '+v.o}));
+      if (v.x) card.append(el('div',{class:'badge'+(v.v?' okb':'')}, v.v ? '✓ fuera de tu material, confirmada en un diccionario' : '⚠ fuera del material: confírmala'));
+      grid.append(card);
+    });
+    det.append(grid); c.append(det);
+  });
+};
+
+R.cards = (c, s) => {
+  let deck, dir = 'n2e', cur = null, shown = false;
+  const all = s.items;
+  const face = el('div',{class:'fc-face'}), back = el('div',{class:'fc-back'}), left = el('div',{class:'fc-left'});
+  const card = el('div',{class:'fc'}, face, back);
+  const bShow = el('button',{class:'btn primary',type:'button',onclick:()=>{ shown=true; draw(); }},'Mostrar');
+  const bAgain = el('button',{class:'btn',type:'button',onclick:()=>{ deck.splice(Math.min(3,deck.length),0,cur); next(); }},'Otra vez');
+  const bKnow = el('button',{class:'btn ok',type:'button',onclick:()=>next()},'Ya la sé');
+  const sel = el('select',{class:'dirsel','aria-label':'Dirección',onchange:e=>{dir=e.target.value; start();}},
+    el('option',{value:'n2e'},'náhuatl → español'), el('option',{value:'e2n'},'español → náhuatl'));
+  function start(){ deck = shuffle(all); next(); }
+  function next(){ cur = deck.shift(); shown = false; draw(); }
+  function draw(){
+    if (!cur){ face.innerHTML = '¡Terminaste el mazo!'; back.innerHTML=''; left.textContent=''; bShow.hidden=bAgain.hidden=bKnow.hidden=true; return; }
+    bShow.hidden = shown; bAgain.hidden = bKnow.hidden = !shown;
+    face.innerHTML = dir==='n2e' ? syllHTML(cur.w) : cur.es;
+    back.innerHTML = shown ? (dir==='n2e' ? '<div class="ves">'+cur.es+'</div>' : '<div class="vw">'+syllHTML(cur.w)+'</div>') +
+      (cur.s ? '<div class="vs">'+segHTML(cur.s)+'</div>' : '') + (cur.g ? '<div class="vg">'+(cur.gt==='e'?'🔤 ':'🔊 ')+cur.g+'</div>' : '') + (cur.o ? '<div class="vo"><b>Origen:</b> '+cur.o+'</div>' : '') : '';
+    left.textContent = 'Quedan '+(deck.length+1)+' tarjetas';
+  }
+  c.append(el('div',{class:'bar'},sel, el('button',{class:'btn',type:'button',onclick:start},'Barajar de nuevo')), card, el('div',{class:'bar'},bShow,bAgain,bKnow), left);
+  start();
+};
+
+R.memo = (c, s) => {
+  const grid = el('div',{class:'memo'}), info = el('div',{class:'muted'});
+  let first=null, lock=false, tries=0, found=0;
+  function start(){
+    grid.innerHTML=''; first=null; lock=false; tries=0; found=0;
+    const pairs = shuffle(s.pairs).slice(0, s.n || 6);
+    const cards = shuffle(pairs.flatMap((p,i)=>[{k:i,t:p[0],n:1},{k:i,t:p[1],n:0}]));
+    cards.forEach(cd=>{
+      const b = el('button',{class:'mc',type:'button'}, el('span',{class:'mc-in'},cd.t));
+      b.onclick = ()=>{
+        if (lock || b.classList.contains('open') || b.classList.contains('done')) return;
+        b.classList.add('open');
+        if (!first){ first = {b,cd}; return; }
+        tries++;
+        if (first.cd.k===cd.k){ b.classList.add('done'); first.b.classList.add('done'); found++; first=null; }
+        else { lock=true; const f=first; first=null; setTimeout(()=>{ f.b.classList.remove('open'); b.classList.remove('open'); lock=false; },900); }
+        info.textContent = 'Intentos: '+tries+' · Parejas: '+found+'/'+pairs.length + (found===pairs.length?' — ¡Completo!':'');
+      };
+      grid.append(b);
+    });
+    info.textContent = 'Encuentra las parejas.';
+  }
+  c.append(grid, info, el('div',{class:'bar'},el('button',{class:'btn',type:'button',onclick:start},'Nueva partida')));
+  start();
+};
+
+R.mcq = (c, s, g) => {
+  const wrap = el('div');
+  const qs = s.items.map((it,qi)=>{
+    const opts = shuffle(it.o.map((t,i)=>({t, ok:i===0})));
+    const box = el('fieldset',{class:'q'}, el('legend',{html:(qi+1)+'. '+it.q}));
+    const name = 'q'+Math.random().toString(36).slice(2);
+    opts.forEach((o,i)=>{
+      box.append(el('label',{class:'opt'}, el('input',{type:'radio',name}), el('span',{class:'lt'},L[i]+')'), el('span',{html:' '+o.t})));
+    });
+    const fb = el('div',{class:'fb'}); box.append(fb);
+    wrap.append(box);
+    return {box, opts, fb, it};
+  });
+  const [bar,res] = controls(s, (res)=>{
+    let sc = 0;
+    qs.forEach(q=>{
+      const ins = [...q.box.querySelectorAll('input')], k = ins.findIndex(x=>x.checked), ci = q.opts.findIndex(o=>o.ok);
+      if (k===ci){ sc++; q.fb.innerHTML = '<span class="good">✓ Correcto</span>'; }
+      else q.fb.innerHTML = '<span class="bad">✗</span> Respuesta: '+L[ci]+') '+q.opts[ci].t;
+      if (q.it.n) q.fb.innerHTML += '<div class="note">'+q.it.n+'</div>';
+    });
+    scoreLine(res, g, sc);
+  }, ()=>rerender(c,s,g));
+  c.append(wrap, bar, res);
+};
+
+R.match = (c, s, g) => {
+  const rights = shuffle(s.pairs.map(p=>p[1]));
+  const rows = s.pairs.map(p=>{
+    const sel = el('select',{'aria-label':p[0]}, el('option',{value:''},'— elige —'), ...rights.map(r=>el('option',{value:r},r)));
+    const fb = el('span',{class:'fb inline'});
+    const row = el('div',{class:'mrow'}, el('div',{class:'ml',html:p[0]}), el('div',{class:'mr'},sel,fb));
+    return {p, sel, fb, row};
+  });
+  const wrap = el('div',{class:'match'}, ...rows.map(r=>r.row));
+  const [bar,res] = controls(s, (res)=>{
+    let sc=0;
+    rows.forEach(r=>{ if (r.sel.value===r.p[1]){ sc++; r.fb.innerHTML='<span class="good">✓</span>'; } else r.fb.innerHTML='<span class="bad">✗</span> '+r.p[1]; });
+    scoreLine(res, g, sc);
+  }, ()=>rerender(c,s,g));
+  c.append(wrap, bar, res);
+};
+
+R.build = (c, s, g) => {
+  const items = s.items.map((it,qi)=>{
+    const sep = it.w ? ' ' : '';
+    const ans = el('div',{class:'ans'+(it.w?' words':'')}), bank = el('div',{class:'bank'}), prev = el('div',{class:'prev'}), fb = el('div',{class:'fb'});
+    const chosen = [];
+    const tiles = shuffle(it.t.concat(it.x||[]));
+    function draw(){
+      ans.innerHTML=''; bank.innerHTML='';
+      chosen.forEach((t,i)=> ans.append(el('button',{class:'tile on',type:'button',onclick:()=>{ chosen.splice(i,1); draw(); }},t.v)));
+      tiles.forEach((t,i)=>{ if (!chosen.some(x=>x.i===i)) bank.append(el('button',{class:'tile',type:'button',onclick:()=>{ chosen.push({i,v:t}); draw(); }},t)); });
+      if (!chosen.length) ans.append(el('span',{class:'ph'},'Toca las piezas en orden…'));
+      prev.textContent = chosen.length ? '→ '+chosen.map(x=>x.v).join(sep) : '';
+    }
+    draw();
+    const box = el('div',{class:'q'}, el('div',{class:'qp',html:(qi+1)+'. '+it.p}), ans, prev, bank, fb);
+    return {box, it, chosen, fb, sep};
+  });
+  const [bar,res] = controls(s, (res)=>{
+    let sc=0;
+    items.forEach(q=>{
+      const got = norm(q.chosen.map(x=>x.v).join('')), want = norm(q.it.t.join(''));
+      if (got===want){ sc++; q.fb.innerHTML='<span class="good">✓ Correcto</span>'; }
+      else q.fb.innerHTML='<span class="bad">✗</span> Respuesta: <b>'+q.it.t.join(q.sep || '-')+'</b>';
+      if (q.it.n) q.fb.innerHTML += '<div class="note">'+q.it.n+'</div>';
+    });
+    scoreLine(res, g, sc);
+  }, ()=>rerender(c,s,g));
+  c.append(el('div',null,...items.map(q=>q.box)), bar, res);
+};
+
+R.order = (c, s, g) => {
+  const chosen = [], tiles = shuffle(s.lines.map((t,i)=>({t,i})));
+  const ans = el('ol',{class:'oans'}), bank = el('div',{class:'obank'}), fb = el('div',{class:'fb'});
+  function draw(){
+    ans.innerHTML=''; bank.innerHTML='';
+    chosen.forEach((t,k)=> ans.append(el('li',null, el('button',{class:'line on',type:'button',onclick:()=>{ chosen.splice(k,1); draw(); }},t.t))));
+    tiles.forEach(t=>{ if (!chosen.includes(t)) bank.append(el('button',{class:'line',type:'button',onclick:()=>{ chosen.push(t); draw(); }},t.t)); });
+  }
+  draw();
+  const [bar,res] = controls(s, (res)=>{
+    let sc=0; chosen.forEach((t,k)=>{ if (t.i===k) sc++; });
+    fb.innerHTML = sc===s.lines.length ? '<span class="good">✓ Orden correcto</span>' :
+      '<span class="bad">✗</span> Orden correcto:<ol class="sol">'+s.lines.map(l=>'<li>'+l+'</li>').join('')+'</ol>';
+    scoreLine(res, g, sc);
+  }, ()=>rerender(c,s,g));
+  c.append(el('p',{class:'muted'},'Toca las líneas en el orden del diálogo (toca de nuevo una línea elegida para quitarla). Un punto por línea en su lugar.'), ans, bank, fb, bar, res);
+};
+
+R.input = (c, s, g) => {
+  const items = s.items.map((it,qi)=>{
+    const inp = el('input',{type:'text',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':it.p});
+    const fb = el('span',{class:'fb inline'});
+    return {it, inp, fb, row: el('div',{class:'irow'}, el('label',{class:'qp',html:(qi+1)+'. '+it.p}), el('div',{class:'iin'},inp,fb))};
+  });
+  const [bar,res] = controls(s, (res)=>{
+    let sc=0;
+    items.forEach(q=>{
+      if (q.it.a.some(a=>norm(a)===norm(q.inp.value))){ sc++; q.fb.innerHTML='<span class="good">✓</span>'; }
+      else q.fb.innerHTML='<span class="bad">✗</span> '+q.it.a[0];
+    });
+    scoreLine(res, g, sc);
+  }, ()=>rerender(c,s,g));
+  c.append(el('p',{class:'muted'},'Escribe sin guiones. No importan las mayúsculas ni los acentos.'), ...items.map(q=>q.row), bar, res);
+};
+
+R.tree = (c, s, g) => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 380 322'); svg.setAttribute('class','tree');
+  const mk = (t,a)=>{ const e=document.createElementNS(NS,t); for (const k in a) e.setAttribute(k,a[k]); return e; };
+  s.lines.forEach(l=> svg.append(mk('line',{x1:l[0],y1:l[1],x2:l[2],y2:l[3],class:l[4]?'couple':'kin'})));
+  let n=0;
+  s.nodes.forEach(nd=>{
+    const gg = mk('g',{});
+    gg.append(mk('circle',{cx:nd.x,cy:nd.y,r:19,class:nd.me?'me':'node'}));
+    const t = mk('text',{x:nd.x,y:nd.y+7,'text-anchor':'middle','font-size':'20'}); t.textContent = nd.e; gg.append(t);
+    const lab = mk('text',{x:nd.x,y:nd.y+34,'text-anchor':'middle',class:'tlab'}); lab.textContent = nd.me ? 'yo' : (++n); gg.append(lab);
+    nd.num = nd.me ? null : n;
+    svg.append(gg);
+  });
+  const opts = shuffle(s.nodes.filter(x=>!x.me).map(x=>x.a));
+  const rows = s.nodes.filter(x=>!x.me).map(nd=>{
+    const sel = el('select',{'aria-label':'Persona '+nd.num}, el('option',{value:''},'— elige —'), ...opts.map(o=>el('option',{value:o},o)));
+    const fb = el('span',{class:'fb inline'});
+    return {nd, sel, fb, row: el('div',{class:'trow'}, el('span',{class:'tnum'},nd.num+' '+nd.e), sel, fb)};
+  });
+  const [bar,res] = controls(s, (res)=>{
+    let sc=0;
+    rows.forEach(r=>{ if (r.sel.value===r.nd.a){ sc++; r.fb.innerHTML='<span class="good">✓</span>'; } else r.fb.innerHTML='<span class="bad">✗</span> '+r.nd.a; });
+    scoreLine(res, g, sc);
+  }, ()=>rerender(c,s,g));
+  c.append(el('div',{class:'treewrap'},svg), el('p',{class:'muted'},'Línea continua: padres e hijos / hermanos. Línea punteada: pareja. Antonio (yo) es quien habla.'), el('div',{class:'tgrid'},...rows.map(r=>r.row)), bar, res);
+};
+
+R.dialog = (c, s) => {
+  s.dialogs.forEach(d=>{
+    const box = el('div',{class:'dlg'}, el('h3',null,d.title));
+    if (d.ctx) box.append(el('p',{class:'muted'},d.ctx));
+    d.lines.forEach(l=>{
+      const det = el('details',{class:'dl'});
+      det.append(el('summary',null, el('b',null,l.sp+': '), l.t));
+      det.append(el('div',{class:'gl'}, el('div',{class:'vs',html:l.s.split(' | ').map(segHTML).join(' &nbsp; ')}), el('div',{class:'ves'},'« '+l.es+' »'), l.n?el('div',{class:'note',html:l.n}):null));
+      box.append(det);
+    });
+    c.append(box);
+  });
+};
+
+R.prod = (c, s) => {
+  c.append(el('div',{class:'info',html:'<p class="muted">'+(s.how||'Producción libre: escribe en tu cuaderno o grábate con el celular. No se califica aquí.')+'</p><ol>'+s.items.map(i=>'<li>'+i+'</li>').join('')+'</ol>'}));
+  if (s.model){ const d = el('details',{class:'model'}, el('summary',null,'Ver un modelo')); d.append(el('div',{html:s.model})); c.append(d); }
+};
+
+
+/* ---------- números (serie de Hilario Cruz) ---------- */
+const NU = {1:['se','se'],2:['ome','ome'],3:['eyi','yeyi'],4:['nahui','naui'],5:['macuili','makuili'],6:['chicuase','chikuase'],7:['chicome','chikome'],8:['chicueyi','chikueyi'],9:['chicnahui','chiknaui'],10:['mahtlactli','ma’tlaktli'],15:['caxtoli','kaxtoli']};
+const NV = {1:['sempoali','sempoali'],2:['ompoali','ompoali'],3:['yehpoali','ye’poali'],4:['nahpoali','najpoali'],5:['mahcuilpoali','ma’kuilpoali'],10:['mahtlacpoali','ma’tlakpoali'],15:['caxtolpoali','kaxtolpoali']};
+function ncnt(k, mult){
+  if (k===6 && mult) return [['chicuasen','chikuasen']];
+  if (NU[k]) return [NU[k]];
+  const b = k>15 ? 15 : 10; return [NU[b], ['uan','uan'], NU[k-b]];
+}
+function ngroups(n){
+  if (n===0) return [{t:[['axtlen','axtlen']], v:0, k:'z'}];
+  const g = []; const x = Math.floor(n/8000), t = Math.floor((n%8000)/400), v = Math.floor((n%400)/20), r = n%20;
+  if (x) g.push({t: ncnt(x,true).concat([['xiquipili','xikipili']]), v:x*8000, k:'x'});
+  if (t) g.push({t: ncnt(t,true).concat([['tsontli','tsontli']]), v:t*400, k:'t'});
+  if (v){ let tk; if (NV[v]) tk=[NV[v]]; else if (v>=6 && v<=9) tk=ncnt(v,true).concat([['poali','poali']]); else tk=ncnt(v).concat([['tlapohuali','tlapouali']]); g.push({t:tk, v:v*20, k:'v'}); }
+  if (r) g.push({t: ncnt(r), v:r, k:'r'});
+  return g;
+}
+function nword(n, hc){ const i = hc?1:0; return ngroups(n).map(g=>g.t.map(x=>x[i]).join(' ')).join(' uan '); }
+function nHTML(n){ return ngroups(n).map(g=>'<span class="ng ng-'+g.k+'">'+g.t.map(x=>x[0]).join(' ')+'</span>').join(' <span class="uan">uan</span> '); }
+function nSum(n){ if (n===0) return 'nada'; const parts=[]; ngroups(n).forEach(x=>{ if (x.k==='r' && x.v>10 && x.v!==15){ const b=x.v>15?15:10; parts.push(b, x.v-b); } else parts.push(x.v); }); return parts.length>1 ? parts.map(v=>v.toLocaleString('es-MX')).join(' + ')+' = '+n.toLocaleString('es-MX') : n.toLocaleString('es-MX'); }
+function rblock(n){ const r=n%20; return r===0?'b0':r<5?'b1':r<10?'b2':r<15?'b3':'b4'; }
+window.nword = nword;
+
+R.numgrid = (c, s) => {
+  let mode = 'v20', sel = 73;
+  const panel = el('div',{class:'npanel','aria-live':'polite'});
+  const wrap = el('div',{class:'ngridwrap'});
+  const sw = el('div',{class:'bar'},
+    el('button',{class:'btn primary',type:'button',onclick:()=>{mode='v20';draw();}},'20 × 5 (por veintenas)'),
+    el('button',{class:'btn',type:'button',onclick:()=>{mode='d10';draw();}},'10 × 10 (decimal)'));
+  function show(n){ sel=n; panel.innerHTML='<div class="nbig">'+n+'</div><div class="nw">'+nHTML(n)+'</div><div class="nsum">'+nSum(n)+'</div><div class="nhc">Hilario Cruz escribe: <i>'+nword(n,true)+'</i></div>'+(n===0?'<div class="note">No hay cifra «cero» en la serie; <i>axtlen</i> significa «nada» (diccionario de Chicontepec).</div>':''); wrap.querySelectorAll('.nc').forEach(b=>b.classList.toggle('sel', +b.dataset.n===n)); }
+  function cell(n){ return el('button',{class:'nc '+rblock(n),type:'button','data-n':n,onclick:()=>show(n)}, String(n)); }
+  function draw(){
+    sw.children[0].className = 'btn'+(mode==='v20'?' primary':''); sw.children[1].className = 'btn'+(mode==='d10'?' primary':'');
+    wrap.innerHTML='';
+    const tb = el('table',{class:'ngrid '+mode});
+    if (mode==='v20'){
+      tb.append(el('tr',null, el('th',null,''), ...[0,1,2,3,4].map(c=>el('th',{html: c? NV[c][0] : '—'}))));
+      for (let r=0;r<20;r++) tb.append(el('tr',null, el('th',{class:'rh'},'+'+r), ...[0,1,2,3,4].map(c=>el('td',null,cell(20*c+r)))));
+    } else {
+      for (let d=0; d<10; d++) tb.append(el('tr',null, ...[0,1,2,3,4,5,6,7,8,9].map(u=>el('td',null,cell(10*d+u)))));
+    }
+    wrap.append(tb); show(sel);
+  }
+  c.append(sw, el('div',{class:'nlegend',html:'<span class="nc b1">1–4</span> <span class="nc b2">5–9</span> <span class="nc b3">10–14</span> <span class="nc b4">15–19</span> <span class="muted">dentro de cada veintena · toca un número</span>'}), panel, wrap);
+  draw();
+};
+
+R.numgen = (c, s) => {
+  const ranges = [['0 – 99',0,99],['100 – 999',100,999],['1 000 – 9 999',1000,9999],['10 000 – 159 999',10000,159999]];
+  let rg = 0, n = 0, dir = 'd2n', shown = false;
+  const sel = el('select',{'aria-label':'Rango',onchange:e=>{rg=+e.target.value; nuevo();}}, ...ranges.map((r,i)=>el('option',{value:i},r[0])));
+  const dsel = el('select',{'aria-label':'Dirección',onchange:e=>{dir=e.target.value; nuevo();}}, el('option',{value:'d2n'},'cifra → náhuatl'), el('option',{value:'n2d'},'náhuatl → cifra'));
+  const face = el('div',{class:'fc-face'}), back = el('div',{class:'fc-back'});
+  const bShow = el('button',{class:'btn primary',type:'button',onclick:()=>{shown=true; draw();}},'Mostrar');
+  function nuevo(){ const r = ranges[rg]; n = r[1] + Math.floor(Math.random()*(r[2]-r[1]+1)); shown=false; draw(); }
+  function draw(){
+    face.innerHTML = dir==='d2n' ? '<div class="nbig">'+n.toLocaleString('es-MX')+'</div>' : '<div class="nw">'+nHTML(n)+'</div>';
+    back.innerHTML = shown ? (dir==='d2n' ? '<div class="nw">'+nHTML(n)+'</div>' : '<div class="nbig">'+n.toLocaleString('es-MX')+'</div>')+'<div class="nsum">'+nSum(n)+'</div>' : '';
+    bShow.hidden = shown;
+  }
+  c.append(el('div',{class:'bar'},sel,dsel), el('div',{class:'fc'},face,back), el('div',{class:'bar'},bShow, el('button',{class:'btn',type:'button',onclick:nuevo},'Otro número')));
+  nuevo();
+};
+
+function rerender(c, s, g){ c.innerHTML=''; R[s.type](c, s, g); }
+
+/* ---------- montaje ---------- */
+const main = $('#main');
+let ex = 0;
+D.sections.forEach(s=>{
+  const sec = el('section',{class:'sec'});
+  const gradedType = ['mcq','match','build','order','input','tree'].includes(s.type);
+  const title = (gradedType ? 'Ejercicio '+(++ex)+'. ' : '') + s.title;
+  sec.append(el('h2',null,title));
+  if (s.intro) sec.append(el('p',{class:'intro',html:s.intro}));
+  const body = el('div');
+  sec.append(body);
+  let g = null;
+  if (gradedType){
+    const max = s.type==='match' ? s.pairs.length : s.type==='order' ? s.lines.length : s.type==='tree' ? s.nodes.filter(x=>!x.me).length : s.items.length;
+    g = register(s.title, max);
+  }
+  R[s.type](body, s, g);
+  main.append(sec);
+});
+if (graded.length){
+  main.append(el('section',{class:'sec'}, el('h2',null,'Tabla de resultados'), el('p',{class:'muted'},'Se actualiza cada vez que pulsas «Verificar». Puedes hacer una captura de pantalla para llevar tu registro.'), el('div',{id:'resumen'})));
+  updateSummary();
+}
+})();
+</script>
+</body>
+</html>

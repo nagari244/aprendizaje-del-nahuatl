@@ -10,6 +10,7 @@ Actividades interactivas de náhuatl (variante de la Huasteca), a partir de los 
 | `0-dialogos.html` | Los cuatro diálogos glosados pieza por pieza; ordenar, comprender y segmentar |
 | `1-presentarse.html` | Saludos, nombre, origen, nacionalidad, oficios con *-quetl* |
 | `2-edad-numeros.html` | Números (base 5 y 20) y dar la edad |
+| `2b-cuadro-numeros.html` | Cuadro interactivo del 0 al 99, centenas y millares |
 | `3-describirse.html` | Estados de ánimo y rasgos físicos; memorama |
 | `4-familia.html` | Posesivos, árbol genealógico, memorama, tu propia familia |
 | `5-relacionarse.html` | Preguntar por nombre, oficio, edad y hermanos de otra persona |
