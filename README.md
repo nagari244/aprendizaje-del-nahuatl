@@ -7,7 +7,7 @@ Actividades interactivas de náhuatl (variante de la Huasteca), a partir de los 
 | Página | Contenido |
 |---|---|
 | `index.html` | Inicio, método para memorizar palabras largas y pronunciación |
-| `0-dialogos.html` | Los tres diálogos glosados pieza por pieza; ordenar, comprender y segmentar |
+| `0-dialogos.html` | Los cuatro diálogos glosados pieza por pieza; ordenar, comprender y segmentar |
 | `1-presentarse.html` | Saludos, nombre, origen, nacionalidad, oficios con *-quetl* |
 | `2-edad-numeros.html` | Números (base 5 y 20) y dar la edad |
 | `3-describirse.html` | Estados de ánimo y rasgos físicos; memorama |
