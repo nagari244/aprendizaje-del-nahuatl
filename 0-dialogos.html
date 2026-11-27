@@ -259,7 +259,7 @@ R.vocab = (c, s) => {
       card.append(el('div',{class:'ves'},v.es));
       if (v.g) card.append(el('div',{class:'vg',html:(v.gt==='e'?'<span class="ic" title="etimología">🔤</span> ':'<span class="ic" title="parecido sonoro">🔊</span> ')+v.g}));
       if (v.o) card.append(el('div',{class:'vo',html:'<b>Origen:</b> '+v.o}));
-      if (v.x) card.append(el('div',{class:'badge'+(v.v?' okb':'')}, v.v ? '✓ fuera de tu material, confirmada en el diccionario de Chicontepec' : '⚠ fuera del material: confírmala'));
+      if (v.x) card.append(el('div',{class:'badge'+(v.v?' okb':'')}, v.v ? '✓ fuera de tu material, confirmada en un diccionario' : '⚠ fuera del material: confírmala'));
       grid.append(card);
     });
     det.append(grid); c.append(det);
